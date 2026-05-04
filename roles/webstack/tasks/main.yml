@@ -1,0 +1,40 @@
+---
+- name: Install Nginx and Apache2
+  apt:
+    name: [nginx, apache2]
+    state: present
+    update_cache: yes
+
+# 1. CONFIGURE APACHE PORT
+- name: Set Apache to listen on {{ apache_port }}
+  lineinfile:
+    path: /etc/apache2/ports.conf
+    regexp: 'Listen 80'
+    line: 'Listen {{ apache_port }}'
+  notify: Restart Apache
+
+- name: Update Apache VirtualHost port
+  lineinfile:
+    path: /etc/apache2/sites-available/000-default.conf
+    regexp: '<VirtualHost \*:80>'
+    line: '<VirtualHost *:{{ apache_port }}>'
+  notify: Restart Apache
+
+# 2. DEPLOY TEMPLATES
+- name: Deploy Nginx Template
+  template:
+    src: nginx.html.j2
+    dest: /var/www/html/index.html
+
+- name: Deploy Apache Template
+  template:
+    src: apache.html.j2
+    dest: /var/www/html/index.html
+
+# 3. START SERVICES
+- name: Start Nginx and Apache
+  service:
+    name: "{{ item }}"
+    state: started
+    enabled: yes
+  loop: [nginx, apache2]

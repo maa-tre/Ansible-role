@@ -1,0 +1,2 @@
+<h1>Welcome to NGINX on {{ inventory_hostname }}</h1>
+<p>This is the default Nginx page running on Port 80.</p>

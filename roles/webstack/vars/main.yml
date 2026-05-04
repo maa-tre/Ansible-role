@@ -1,0 +1,5 @@
+---
+# We define the ports here so we can change them easily in one place
+nginx_port: 80
+apache_port: 8080
+

@@ -1,0 +1,8 @@
+
+---
+- name: Production Web Stack Deployment
+  hosts: web
+  become: yes
+  roles:
+    - webstack
+
